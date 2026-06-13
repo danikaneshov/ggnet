@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Отчёт о производственной практике — Анешов Данияр</title>
+  <meta name="description" content="Интерактивный отчёт о производственной практике студента Data Science в ТОО «GGNETWORKS». Разработка backend-модуля регистрации участников." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ── PROGRESS BAR ── -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- ── SLIDE COUNTER ── -->
+<div class="slide-counter" id="slideCounter">
+  <span id="currentSlide">1</span> / <span id="totalSlides">10</span>
+</div>
+
+<!-- ── NAVIGATION ── -->
+<nav class="nav" id="nav">
+  <div class="nav-logo">📋 Практика 2026</div>
+  <div class="nav-dots" id="navDots"></div>
+  <div class="nav-controls">
+    <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">←</button>
+    <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">→</button>
+  </div>
+</nav>
+
+<!-- ── SLIDES WRAPPER ── -->
+<main class="slides-wrapper" id="slidesWrapper">
+
+  <!-- SLIDE 0: TITLE -->
+  <section class="slide slide--title" id="slide-0">
+    <div class="slide__bg-grid"></div>
+    <div class="floating-orb orb-1"></div>
+    <div class="floating-orb orb-2"></div>
+    <div class="floating-orb orb-3"></div>
+    <div class="slide__content title-content">
+      <div class="title-tag animate-in" style="--delay:0.1s">Производственная практика · 2026</div>
+      <h1 class="title-main animate-in" style="--delay:0.25s">
+        Отчёт о<br/><span class="gradient-text">практике</span>
+      </h1>
+      <p class="title-subtitle animate-in" style="--delay:0.4s">
+        Разработка backend-модуля регистрации участников
+      </p>
+      <div class="title-meta animate-in" style="--delay:0.55s">
+        <div class="meta-card">
+          <div class="meta-icon">🎓</div>
+          <div>
+            <div class="meta-label">Студент</div>
+            <div class="meta-value">Анешов Данияр Шалкарович</div>
+          </div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-icon">🏢</div>
+          <div>
+            <div class="meta-label">Место практики</div>
+            <div class="meta-value">ТОО «GGNETWORKS»</div>
+          </div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-icon">📅</div>
+          <div>
+            <div class="meta-label">Период</div>
+            <div class="meta-value">25 мая — 13 июня 2026 г.</div>
+          </div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-icon">📚</div>
+          <div>
+            <div class="meta-label">Программа</div>
+            <div class="meta-value">6В06107 — Data Science</div>
+          </div>
+        </div>
+      </div>
+      <div class="title-university animate-in" style="--delay:0.7s">
+        Международный университет Астаны · Высшая школа ИТ
+      </div>
+      <button class="start-btn animate-in" style="--delay:0.85s" onclick="changeSlide(1)">
+        Начать просмотр <span>→</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- SLIDE 1: INTRO / ЦЕЛИ -->
+  <section class="slide" id="slide-1">
+    <div class="slide__content">
+      <div class="slide-header">
+        <div class="slide-num">01</div>
+        <div>
+          <div class="slide-chapter">Введение</div>
+          <h2 class="slide-title">Цели и задачи практики</h2>
+        </div>
+      </div>
+      <div class="intro-layout">
+        <div class="intro-text">
+          <p class="intro-lead">
+            Производственная практика — обязательный компонент подготовки по программе «Data Science», 
+            позволяющий применить теоретические знания в реальных условиях IT-компании.
+          </p>
+          <div class="goal-card">
+            <div class="goal-icon">🎯</div>
+            <div>
+              <strong>Цель практики:</strong> получение практического опыта в области разработки веб-приложений, 
+              аналитики данных и работы с современным технологическим стеком.
+            </div>
+          </div>
+        </div>
+        <div class="tasks-list">
+          <div class="tasks-title">Задачи практики</div>
+          <div class="task-item" data-i="1">
+            <div class="task-dot"></div>
+            <span>Изучить стек технологий компании для backend-разработки</span>
+          </div>
+          <div class="task-item" data-i="2">
+            <div class="task-dot"></div>
+            <span>Настроить локальное окружение разработчика</span>
+          </div>
+          <div class="task-item" data-i="3">
+            <div class="task-dot"></div>
+            <span>Создать структуру проекта (backend, database, docker-compose.yml)</span>
+          </div>
+          <div class="task-item" data-i="4">
+            <div class="task-dot"></div>
+            <span>Развернуть окружение через Docker Compose</span>
+          </div>
+          <div class="task-item" data-i="5">
+            <div class="task-dot"></div>
+            <span>Описать архитектуру модуля регистрации</span>
+          </div>
+          <div class="task-item" data-i="6">
+            <div class="task-dot"></div>
+            <span>Реализовать базовый backend-сервер с PostgreSQL</span>
+          </div>
+          <div class="task-item" data-i="7">
+            <div class="task-dot"></div>
+            <span>Задокументировать проект в README.md</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: COMPANY -->
+  <section class="slide" id="slide-2">
+    <div class="slide__content">
+      <div class="slide-header">
+        <div class="slide-num">02</div>
+        <div>
+          <div class="slide-chapter">Раздел 1</div>
+          <h2 class="slide-title">ТОО «GGNETWORKS»</h2>
+        </div>
+      </div>
+      <div class="company-layout">
+        <div class="company-card company-main">
+          <div class="company-logo-area">
+            <div class="company-logo-icon">⚡</div>
+            <div class="company-name">GGNETWORKS</div>
+            <div class="company-type">IT-компания</div>
+          </div>
+          <p>IT-компания, осуществляющая деятельность в области разработки информационных систем, 
+          веб-решений, автоматизации бизнес-процессов, внедрения CRM-систем и технической поддержки ПО.</p>
+        </div>
+        <div class="company-details">
+          <div class="company-info-row">
+            <div class="info-label">Руководитель практики</div>
+            <div class="info-value">Габдрахимов Г.М.</div>
+          </div>
+          <div class="company-info-row">
+            <div class="info-label">Длительность</div>
+            <div class="info-value">3 недели</div>
+          </div>
+          <div class="departments">
+            <div class="dept-title">Структура компании</div>
+            <div class="dept-grid">
+              <div class="dept-card">
+                <div class="dept-icon">💻</div>
+                <div>Отдел разработки</div>
+              </div>
+              <div class="dept-card">
+                <div class="dept-icon">🔍</div>
+                <div>Отдел тестирования</div>
+              </div>
+              <div class="dept-card">
+                <div class="dept-icon">📊</div>
+                <div>Аналитика</div>
+              </div>
+              <div class="dept-card">
+                <div class="dept-icon">🤝</div>
+                <div>Поддержка клиентов</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: TECH STACK -->
+  <section class="slide" id="slide-3">
+    <div class="slide__content">
+      <div class="slide-header">
+        <div class="slide-num">03</div>
+        <div>
+          <div class="slide-chapter">Раздел 2</div>
+          <h2 class="slide-title">Стек технологий</h2>
+        </div>
+      </div>
+      <div class="tech-grid">
+        <div class="tech-card tech-card--highlight" id="tech-nodejs">
+          <div class="tech-logo tech-logo--green">⬡</div>
+          <div class="tech-name">Node.js</div>
+          <div class="tech-desc">Платформа для backend-разработки на JavaScript</div>
+          <div class="tech-tags">
+            <span class="tag">Express</span>
+            <span class="tag">REST API</span>
+            <span class="tag">npm</span>
+          </div>
+        </div>
+        <div class="tech-card" id="tech-pg">
+          <div class="tech-logo tech-logo--blue">🐘</div>
+          <div class="tech-name">PostgreSQL</div>
+          <div class="tech-desc">Основная СУБД для хранения данных пользователей</div>
+          <div class="tech-tags">
+            <span class="tag">pg client</span>
+            <span class="tag">pgAdmin</span>
+          </div>
+        </div>
+        <div class="tech-card" id="tech-docker">
+          <div class="tech-logo tech-logo--cyan">🐋</div>
+          <div class="tech-name">Docker</div>
+          <div class="tech-desc">Контейнеризация и оркестрация сервисов</div>
+          <div class="tech-tags">
+            <span class="tag">Docker Compose</span>
+            <span class="tag">Dockerfile</span>
+          </div>
+        </div>
+        <div class="tech-card" id="tech-git">
+          <div class="tech-logo tech-logo--orange">⑂</div>
+          <div class="tech-name">Git</div>
+          <div class="tech-desc">Управление версиями проекта</div>
+          <div class="tech-tags">
+            <span class="tag">Version Control</span>
+          </div>
+        </div>
+        <div class="tech-card" id="tech-express">
+          <div class="tech-logo tech-logo--purple">⚡</div>
+          <div class="tech-name">Express</div>
+          <div class="tech-desc">Фреймворк для маршрутизации и HTTP</div>
+          <div class="tech-tags">
+            <span class="tag">Middleware</span>
+            <span class="tag">Routing</span>
+          </div>
+        </div>
+        <div class="tech-card" id="tech-dotenv">
+          <div class="tech-logo tech-logo--yellow">⚙️</div>
+          <div class="tech-name">dotenv</div>
+          <div class="tech-desc">Управление переменными окружения</div>
+          <div class="tech-tags">
+            <span class="tag">.env</span>
+            <span class="tag">Config</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: ENVIRONMENT SETUP -->
+  <section class="slide" id="slide-4">
+    <div class="slide__content">
+      <div class="slide-header">
+        <div class="slide-num">04</div>
+        <div>
+          <div class="slide-chapter">Раздел 3</div>
+          <h2 class="slide-title">Подготовка окружения</h2>
+        </div>
+      </div>
+      <div class="env-layout">
+        <div class="project-structure">
+          <div class="structure-title">📁 Структура проекта</div>
+          <div class="file-tree">
+            <div class="tree-item tree-root">📂 registration-page/</div>
+            <div class="tree-item tree-file">├── 📄 docker-compose.yml</div>
+            <div class="tree-item tree-file">├── 📄 .env</div>
+            <div class="tree-item tree-file">├── 📄 .env.example</div>
+            <div class="tree-item tree-file">├── 📄 README.md</div>
+            <div class="tree-item tree-dir">├── 📂 backend/</div>
+            <div class="tree-item tree-file">│   ├── 📄 index.js</div>
+            <div class="tree-item tree-file">│   ├── 📄 package.json</div>
+            <div class="tree-item tree-file">│   ├── 📄 Dockerfile</div>
+            <div class="tree-item tree-file">│   └── 📄 .dockerignore</div>
+            <div class="tree-item tree-dir">└── 📂 database/</div>
+            <div class="tree-item tree-file">    └── 📄 .gitkeep</div>
+          </div>
+        </div>
+        <div class="services-block">
+          <div class="services-title">🐋 Docker Compose сервисы</div>
+          <div class="service-card service-backend">
+            <div class="service-badge">backend</div>
+            <div class="service-detail">Node.js · порт 8000</div>
+            <div class="service-desc">Backend-приложение с REST API</div>
+          </div>
+          <div class="service-card service-db">
+            <div class="service-badge">db</div>
+            <div class="service-detail">PostgreSQL · порт 5432</div>
+            <div class="service-desc">База данных пользователей</div>
+          </div>
+          <div class="service-card service-pgadmin">
+            <div class="service-badge">pgadmin</div>
+            <div class="service-detail">pgAdmin · порт 8080</div>
+            <div class="service-desc">Администрирование БД</div>
+          </div>
+          <div class="env-vars">
+            <div class="env-title">⚙️ Переменные окружения (.env)</div>
+            <div class="env-list">
+              <code>APP_PORT</code>
+              <code>DB_HOST</code>
+              <code>DB_PORT</code>
+              <code>DB_NAME</code>
+              <code>DB_USER</code>
+              <code>DB_PASS</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: ARCHITECTURE -->
+  <section class="slide" id="slide-5">
+    <div class="slide__content">
+      <div class="slide-header">
+        <div class="slide-num">05</div>
+        <div>
+          <div class="slide-chapter">Раздел 4</div>
+          <h2 class="slide-title">Архитектура модуля регистрации</h2>
+        </div>
+      </div>
+      <div class="arch-layout">
+        <div class="arch-layers">
+          <div class="arch-title">Трёхслойная архитектура</div>
+          <div class="layer layer-api">
+            <div class="layer-badge">API Layer</div>
+            <ul>
+              <li>Приём HTTP-запросов</li>
+              <li>Парсинг и базовая валидация полей</li>
+              <li>Формирование HTTP-ответов</li>
+            </ul>
+          </div>
+          <div class="layer-arrow">↓</div>
+          <div class="layer layer-logic">
+            <div class="layer-badge">Logic Layer</div>
+            <ul>
+              <li>Валидация email, телефона, пароля</li>
+              <li>Проверка уникальности</li>
+              <li>Назначение статуса и роли</li>
+            </ul>
+          </div>
+          <div class="layer-arrow">↓</div>
+          <div class="layer layer-data">
+            <div class="layer-badge">Data Layer</div>
+            <ul>
+              <li>Сохранение в users и users_profile</li>
+              <li>Запросы справочников</li>
+              <li>Обработка ошибок БД</li>
+            </ul>
+          </div>
+        </div>
+        <div class="entities-block">
+          <div class="entities-title">Сущности (ER)</div>
+          <div class="entity-card">
+            <div class="entity-name">👤 users</div>
+            <div class="entity-fields">
+              <span class="field primary">id (UUID)</span>
+              <span class="field">email</span>
+              <span class="field">phone</span>
+              <span class="field">password_hash</span>
+              <span class="field ref">status_id →</span>
+              <span class="field ref">role_id →</span>
+            </div>
+          </div>
+          <div class="entity-card">
+            <div class="entity-name">📋 users_profile</div>
+            <div class="entity-fields">
+              <span class="field primary">id</span>
+              <span class="field ref">users_id →</span>
+              <span class="field">last_name</span>
+              <span class="field">first_name</span>
+              <span class="field">birth_date</span>
+              <span class="field">iin</span>
+            </div>
+          </div>
+          <div class="entity-row">
+            <div class="entity-card entity-small">
+              <div class="entity-name">🔖 users_status</div>
+              <div class="status-list">
+                <span class="status-badge status-new">new</span>
+                <span class="status-badge status-pending">pending_confirm</span>
+                <span class="status-badge status-active">active</span>
+                <span class="status-badge status-blocked">blocked</span>
+              </div>
+            </div>
+            <div class="entity-card entity-small">
+              <div class="entity-name">🎭 users_role</div>
+              <div class="status-list">
+                <span class="status-badge role-participant">participant</span>
+                <span class="status-badge role-admin">admin</span>
+                <span class="status-badge role-moderator">moderator</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: BACKEND DEV -->
+  <section class="slide" id="slide-6">
+    <div class="slide__content">
+      <div class="slide-header">
+        <div class="slide-num">06</div>
+        <div>
+          <div class="slide-chapter">Раздел 5</div>
+          <h2 class="slide-title">Разработка backend-приложения</h2>
+        </div>
+      </div>
+      <div class="dev-layout">
+        <div class="code-section">
+          <div class="code-tabs">
+            <button class="code-tab active" onclick="showCode('server')">index.js</button>
+            <button class="code-tab" onclick="showCode('register')">register</button>
+            <button class="code-tab" onclick="showCode('health')">health</button>
+          </div>
+          <div class="code-block" id="code-server">
+            <pre><code><span class="c-keyword">const</span> <span class="c-var">express</span> = <span class="c-fn">require</span>(<span class="c-str">'express'</span>);
+<span class="c-keyword">const</span> <span class="c-var">{ Pool }</span> = <span class="c-fn">require</span>(<span class="c-str">'pg'</span>);
+<span class="c-fn">require</span>(<span class="c-str">'dotenv'</span>).<span class="c-fn">config</span>();
+
+<span class="c-keyword">const</span> <span class="c-var">app</span> = <span class="c-fn">express</span>();
+<span class="c-var">app</span>.<span class="c-fn">use</span>(<span class="c-var">express</span>.<span class="c-fn">json</span>());
+
+<span class="c-keyword">const</span> <span class="c-var">pool</span> = <span class="c-keyword">new</span> <span class="c-fn">Pool</span>({
+  host: <span class="c-var">process</span>.env.<span class="c-const">DB_HOST</span>,
+  port: <span class="c-var">process</span>.env.<span class="c-const">DB_PORT</span>,
+  database: <span class="c-var">process</span>.env.<span class="c-const">DB_NAME</span>,
+  user: <span class="c-var">process</span>.env.<span class="c-const">DB_USER</span>,
+  password: <span class="c-var">process</span>.env.<span class="c-const">DB_PASS</span>,
+});</code></pre>
+          </div>
+          <div class="code-block hidden" id="code-register">
+            <pre><code><span class="c-var">app</span>.<span class="c-fn">post</span>(<span class="c-str">'/api/register'</span>, <span class="c-keyword">async</span> (<span class="c-var">req</span>, <span class="c-var">res</span>) => {
+  <span class="c-keyword">const</span> { email, phone, password,
+          first_name, last_name } = <span class="c-var">req</span>.body;
+
+  <span class="c-comment">// Валидация обязательных полей</span>
+  <span class="c-keyword">if</span> (!email || !password) {
+    <span class="c-keyword">return</span> <span class="c-var">res</span>.<span class="c-fn">status</span>(<span class="c-num">400</span>).<span class="c-fn">json</span>({
+      success: <span class="c-bool">false</span>,
+      message: <span class="c-str">'Email и пароль обязательны'</span>
+    });
+  }
+  <span class="c-comment">// Сохранение в БД...</span>
+  <span class="c-var">res</span>.<span class="c-fn">json</span>({ success: <span class="c-bool">true</span>, status: <span class="c-str">'new'</span> });
+});</code></pre>
+          </div>
+          <div class="code-block hidden" id="code-health">
+            <pre><code><span class="c-var">app</span>.<span class="c-fn">get</span>(<span class="c-str">'/health'</span>, <span class="c-keyword">async</span> (<span class="c-var">req</span>, <span class="c-var">res</span>) => {
+  <span class="c-keyword">try</span> {
+    <span class="c-keyword">await</span> <span class="c-var">pool</span>.<span class="c-fn">query</span>(<span class="c-str">'SELECT 1'</span>);
+    <span class="c-var">res</span>.<span class="c-fn">json</span>({
+      status: <span class="c-str">'OK'</span>,
+      db: <span class="c-str">'connected'</span>
+    });
+  } <span class="c-keyword">catch</span> (err) {
+    <span class="c-var">res</span>.<span class="c-fn">status</span>(<span class="c-num">500</span>).<span class="c-fn">json</span>({
+      status: <span class="c-str">'ERROR'</span>,
+      db: <span class="c-str">'disconnected'</span>
+    });
+  }
+});</code></pre>
+          </div>
+        </div>
+        <div class="api-section">
+          <div class="api-title">REST API Endpoints</div>
+          <div class="endpoint">
+            <div class="method method-get">GET</div>
+            <div class="endpoint-path">/health</div>
+            <div class="endpoint-desc">Проверка работоспособности сервиса</div>
+          </div>
+          <div class="endpoint">
+            <div class="method method-post">POST</div>
+            <div class="endpoint-path">/api/register</div>
+            <div class="endpoint-desc">Регистрация нового пользователя</div>
+          </div>
+          <div class="deps-block">
+            <div class="deps-title">📦 Зависимости (package.json)</div>
+            <div class="dep-item">
+              <span class="dep-name">express</span>
+              <span class="dep-role">HTTP-фреймворк</span>
+            </div>
+            <div class="dep-item">
+              <span class="dep-name">pg</span>
+              <span class="dep-role">PostgreSQL клиент</span>
+            </div>
+            <div class="dep-item">
+              <span class="dep-name">dotenv</span>
+              <span class="dep-role">ENV переменные</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: CONFIGURATION & DOCS -->
+  <section class="slide" id="slide-7">
+    <div class="slide__content">
+      <div class="slide-header">
+        <div class="slide-num">07</div>
+        <div>
+          <div class="slide-chapter">Разделы 6–7</div>
+          <h2 class="slide-title">Конфигурация и тестирование</h2>
+        </div>
+      </div>
+      <div class="config-layout">
+        <div class="config-left">
+          <div class="config-card">
+            <div class="config-icon">📄</div>
+            <div class="config-body">
+              <div class="config-name">docker-compose.yml</div>
+              <div class="config-desc">Оркестрация трёх сервисов с политиками рестарта, переменными окружения и точками проверки здоровья</div>
+            </div>
+          </div>
+          <div class="config-card">
+            <div class="config-icon">🔐</div>
+            <div class="config-body">
+              <div class="config-name">.env / .env.example</div>
+              <div class="config-desc">Раздельное хранение секретов и шаблона конфигурации. Чувствительные данные в .gitignore</div>
+            </div>
+          </div>
+          <div class="config-card">
+            <div class="config-icon">📘</div>
+            <div class="config-body">
+              <div class="config-name">README.md</div>
+              <div class="config-desc">Инструкции по запуску, описание переменных, структура проекта</div>
+            </div>
+          </div>
+          <div class="config-card">
+            <div class="config-icon">🐳</div>
+            <div class="config-body">
+              <div class="config-name">Dockerfile + .dockerignore</div>
+              <div class="config-desc">Оптимизированная сборка образа с исключением node_modules и .env</div>
+            </div>
+          </div>
+        </div>
+        <div class="config-right">
+          <div class="testing-title">✅ Тестирование и валидация</div>
+          <div class="test-step">
+            <div class="test-num">1</div>
+            <div class="test-body">
+              <div class="test-name">Синтаксис JS</div>
+              <div class="test-cmd"><code>node --check index.js</code></div>
+              <div class="test-status ok">Ошибка исправлена ✓</div>
+            </div>
+          </div>
+          <div class="test-step">
+            <div class="test-num">2</div>
+            <div class="test-body">
+              <div class="test-name">Валидация Compose</div>
+              <div class="test-cmd"><code>docker compose config</code></div>
+              <div class="test-status ok">Конфигурация валидна ✓</div>
+            </div>
+          </div>
+          <div class="test-step">
+            <div class="test-num">3</div>
+            <div class="test-body">
+              <div class="test-name">Health endpoint</div>
+              <div class="test-cmd"><code>curl localhost:8000/health</code></div>
+              <div class="test-status ok">{"status":"OK"} ✓</div>
+            </div>
+          </div>
+          <div class="test-step">
+            <div class="test-num">4</div>
+            <div class="test-body">
+              <div class="test-name">Регистрация API</div>
+              <div class="test-cmd"><code>POST /api/register</code></div>
+              <div class="test-status ok">{"success":true} ✓</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: RESULTS & SKILLS -->
+  <section class="slide" id="slide-8">
+    <div class="slide__content">
+      <div class="slide-header">
+        <div class="slide-num">08</div>
+        <div>
+          <div class="slide-chapter">Раздел 8</div>
+          <h2 class="slide-title">Результаты и компетенции</h2>
+        </div>
+      </div>
+      <div class="results-layout">
+        <div class="results-left">
+          <div class="results-title">📦 Созданные компоненты</div>
+          <div class="component-list">
+            <div class="component-item">
+              <div class="comp-icon">📂</div>
+              <div class="comp-info">
+                <div class="comp-name">backend/</div>
+                <div class="comp-desc">index.js, package.json, Dockerfile, .dockerignore</div>
+              </div>
+            </div>
+            <div class="component-item">
+              <div class="comp-icon">🐋</div>
+              <div class="comp-info">
+                <div class="comp-name">docker-compose.yml</div>
+                <div class="comp-desc">Оркестрация backend, db, pgadmin</div>
+              </div>
+            </div>
+            <div class="component-item">
+              <div class="comp-icon">⚙️</div>
+              <div class="comp-info">
+                <div class="comp-name">.env / .env.example</div>
+                <div class="comp-desc">Конфигурация окружения</div>
+              </div>
+            </div>
+            <div class="component-item">
+              <div class="comp-icon">📄</div>
+              <div class="comp-info">
+                <div class="comp-name">README.md</div>
+                <div class="comp-desc">Документация проекта</div>
+              </div>
+            </div>
+            <div class="component-item">
+              <div class="comp-icon">🗄️</div>
+              <div class="comp-info">
+                <div class="comp-name">database/</div>
+                <div class="comp-desc">Каталог данных PostgreSQL</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="results-right">
+          <div class="skills-title">🎓 Приобретённые навыки</div>
+          <div class="skill-bars">
+            <div class="skill-bar">
+              <div class="skill-label">Docker & Docker Compose</div>
+              <div class="skill-track">
+                <div class="skill-fill" style="--w:90%"></div>
+              </div>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-label">Node.js / Express REST API</div>
+              <div class="skill-track">
+                <div class="skill-fill" style="--w:85%"></div>
+              </div>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-label">PostgreSQL + pg client</div>
+              <div class="skill-track">
+                <div class="skill-fill" style="--w:75%"></div>
+              </div>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-label">Переменные окружения (.env)</div>
+              <div class="skill-track">
+                <div class="skill-fill" style="--w:95%"></div>
+              </div>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-label">Документирование проекта</div>
+              <div class="skill-track">
+                <div class="skill-fill" style="--w:88%"></div>
+              </div>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-label">Валидация конфигураций</div>
+              <div class="skill-track">
+                <div class="skill-fill" style="--w:80%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: CONCLUSION -->
+  <section class="slide slide--conclusion" id="slide-9">
+    <div class="floating-orb orb-1"></div>
+    <div class="floating-orb orb-2"></div>
+    <div class="slide__content">
+      <div class="slide-header">
+        <div class="slide-num">09</div>
+        <div>
+          <div class="slide-chapter">Заключение</div>
+          <h2 class="slide-title">Итоги и перспективы</h2>
+        </div>
+      </div>
+      <div class="conclusion-layout">
+        <div class="conclusion-summary">
+          <p>
+            В рамках практики была последовательно выполнена подготовительная и практическая часть: 
+            изучен стек технологий, настроено локальное окружение, реализован минимальный backend-сервис, 
+            подготовлена документация и проведено базовое тестирование.
+          </p>
+        </div>
+        <div class="next-steps">
+          <div class="next-title">🚀 Следующий этап разработки</div>
+          <div class="next-grid">
+            <div class="next-card">
+              <div class="next-icon">🗂️</div>
+              <div class="next-text">Миграции и DDL<br/>для users и users_profile</div>
+            </div>
+            <div class="next-card">
+              <div class="next-icon">🔒</div>
+              <div class="next-text">Хеширование паролей<br/>bcrypt / argon2</div>
+            </div>
+            <div class="next-card">
+              <div class="next-icon">✅</div>
+              <div class="next-text">express-validator<br/>для валидации</div>
+            </div>
+            <div class="next-card">
+              <div class="next-icon">🧪</div>
+              <div class="next-text">Unit + Integration тесты<br/>jest + supertest</div>
+            </div>
+            <div class="next-card">
+              <div class="next-icon">⚙️</div>
+              <div class="next-text">CI/CD пайплайн<br/>автосборка и тесты</div>
+            </div>
+          </div>
+        </div>
+        <div class="tools-used">
+          <div class="tools-title">Использованные инструменты</div>
+          <div class="tools-chips">
+            <span class="chip">Docker</span>
+            <span class="chip">Docker Compose</span>
+            <span class="chip">Node.js</span>
+            <span class="chip">npm</span>
+            <span class="chip">Express</span>
+            <span class="chip">PostgreSQL</span>
+            <span class="chip">pg</span>
+            <span class="chip">dotenv</span>
+            <span class="chip">pgAdmin</span>
+            <span class="chip">Git</span>
+            <span class="chip">python-docx</span>
+            <span class="chip">curl / Postman</span>
+          </div>
+        </div>
+        <div class="final-signature">
+          <div class="sig-name">Анешов Данияр Шалкарович</div>
+          <div class="sig-info">Data Science · 2 курс · МУА · 2026</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── KEYBOARD HINT ── -->
+<div class="keyboard-hint" id="keyboardHint">
+  Используйте <kbd>←</kbd> <kbd>→</kbd> или клавиши для навигации
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
